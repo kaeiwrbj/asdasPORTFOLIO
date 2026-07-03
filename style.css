@@ -40,8 +40,8 @@ header {
 }
 
 footer {
-  background-color: rgba(228, 244, 245, 0.5);
-  color: rgb(0, 0, 0);
+  background-color: rgba(31, 31, 31, 0.5);
+  color: rgb(255, 255, 255);
   font-family: "Source Code Pro", monospace;
   font-size: 12px;
   padding: 10px 10%;
@@ -75,7 +75,7 @@ footer {
 color: rgb(106, 197, 188);
 }
 
-.slideshow-button {
+button {
   margin-left: 20px;
   padding: 5px 10px;
   background-color: rgb(255, 255, 255);
@@ -84,7 +84,7 @@ color: rgb(106, 197, 188);
   cursor:pointer
 }
 
-.slideshow-button:hover {
+button:hover {
     background-color: rgba(106, 197, 188, 0.8);
 }
 
