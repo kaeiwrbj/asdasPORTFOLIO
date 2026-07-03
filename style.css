@@ -37,6 +37,13 @@ footer {
     text-align: center;
 }
 
+.centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 10%;
+}
+
 .logo {
     cursor:pointer;
     margin-right: auto
@@ -57,7 +64,7 @@ footer {
 color: rgb(106, 197, 188);
 }
 
-button {
+.slideshow-button {
     margin-left: 20px;
     padding: 5px 10px;
     background-color: rgb(255, 255, 255);
@@ -66,7 +73,7 @@ button {
     cursor:pointer
 }
 
-button:hover {
+.slideshow-button:hover {
     background-color: rgba(106, 197, 188, 0.8);
 }
 
@@ -79,4 +86,48 @@ button:hover {
 
 .footer-elements a:hover {
   color: rgb(106, 197, 188);
+}
+
+.slideshow {
+  position: relative;
+  max-width: 600px;
+}
+
+#mainImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#prevBtn, #nextBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+#prevBtn { left: 10px; }
+#nextBtn { right: 10px; }
+
+.thumbnails {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.thumb {
+  width: 80px;
+  height: 60px;
+  border: 2px solid gray;
+  cursor: pointer;
+  padding: 0;
+}
+
+.thumb.active {
+  border-color: blue;
 }
