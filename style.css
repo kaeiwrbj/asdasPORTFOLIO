@@ -16,13 +16,7 @@ body {
   flex-direction: column;
 }
 
-.linear-box {
-  /* Syntax: linear-gradient(direction, color1, color2) */
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0));
-}
-
 .hero {
-  /* background-color: rgb(255, 255, 255); */
   color: rgb(0, 0, 0);
   font-family: "Source Code Pro", monospace;
   font-size: 12px;
@@ -37,11 +31,11 @@ li, a, button {
 }
 
 header {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0));
   display: flex;
   justify-content: flex-start;
   align-items: center;
   padding: 10px 10%;
-  /* background-color: rgb(255, 255, 255); */
 }
 
 footer {
@@ -104,15 +98,20 @@ button:hover {
   color: rgb(106, 197, 188);
 }
 
-.slideshow {
+/* third page slideshow thing */
+
+.gallery {
   position: relative;
   max-width: 600px;
+  margin: 30px auto;
 }
 
 #mainImage {
   width: 100%;
   height: auto;
+  object-fit: cover;
   display: block;
+  background-color: #eee;
 }
 
 #prevBtn, #nextBtn {
@@ -142,6 +141,14 @@ button:hover {
   border: 2px solid #ffffff;
   cursor: pointer;
   padding: 0;
+  overflow: hidden;        /* new */
+}
+
+.thumb img {               /* new rule */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .thumb.active {
@@ -176,7 +183,7 @@ button:hover {
 @keyframes fade {
   0%     { opacity: 0; }
   1%     { opacity: 0.3; }
-  12%    { opacity: 0.3; }
-  14.29% { opacity: 0; }
+  13%    { opacity: 0.3; }
+  15.29% { opacity: 0; }
   100%   { opacity: 0; }
 }
