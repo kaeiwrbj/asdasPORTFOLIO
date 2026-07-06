@@ -10,7 +10,7 @@ const images = [
 ];
 
 function updateImage() {
-    document.getElementById("mainImage").src = images[currentSlide];
+    document.querySelector("#mainImage").src = images[currentSlide];
 
     // update which thumbnail is highlighted
     document.querySelectorAll(".thumb").forEach((thumb, index) => {
@@ -19,13 +19,13 @@ function updateImage() {
 }
 
 // next button
-document.getElementById("nextBtn").addEventListener("click", () => {
+document.querySelector(".nextBtn").addEventListener("click", () => {
     currentSlide = (currentSlide + 1) % images.length;
     updateImage();
 });
 
 // previous button
-document.getElementById("prevBtn").addEventListener("click", () => {
+document.querySelector(".prevBtn").addEventListener("click", () => {
     currentSlide = (currentSlide - 1 + images.length) % images.length;
     updateImage();
 });
