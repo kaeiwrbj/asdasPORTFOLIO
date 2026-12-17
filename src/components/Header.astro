@@ -1,6 +1,9 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import logo from "../assets/splatter.png";
+
+// A small WebP copy of the logo for the falling ones.
+const mini = await getImage({ src: logo, width: 48, format: "webp" });
 ---
 
 <header>
@@ -18,7 +21,58 @@ import logo from "../assets/splatter.png";
       </li>
     </ul>
   </nav>
-  <a class="button" href="#">
-    touch meee
+  <a class="button" href="#" data-rain={mini.src}>
+    {" "}
+    touch meee{" "}
   </a>
 </header>
+
+<script>
+  const button = document.querySelector<HTMLAnchorElement>("[data-rain]");
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  button?.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (reduceMotion) return;
+    const src = button.dataset.rain ?? "";
+    // Five logos per click, released a little apart.
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => dropLogo(src), i * 150);
+    }
+  });
+
+  function dropLogo(src: string) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.className = "falling-logo";
+    img.style.width = `${24 + Math.random() * 24}px`;
+    document.body.append(img);
+
+    const startX = Math.random() * 100; // % of screen width
+    const swings = 2 + Math.random() * 2; // how many times it sways on the way down
+    const sway = 40 + Math.random() * 40; // sideways reach, px
+    const spin = 40 + Math.random() * 60; // tilt while swaying, degrees
+    const steps = 48;
+
+    // Leaf motion: a side-to-side sway that also tilts back and forth as it falls.
+    const keyframes = Array.from({ length: steps + 1 }, (_, i) => {
+      const t = i / steps;
+      const wave = Math.sin(t * swings * Math.PI * 2);
+      const x = wave * sway;
+      const y = -10 + t * 120; // from just above the screen to just below it
+      return {
+        transform: `translate(calc(${startX}vw + ${x}px), ${y}vh) rotate(${wave * spin}deg)`,
+      };
+    });
+
+    const animation = img.animate(keyframes, {
+      duration: 4000 + Math.random() * 2000,
+      easing: "linear",
+      fill: "forwards",
+    });
+    animation.onfinish = () => img.remove();
+  }
+</script>
