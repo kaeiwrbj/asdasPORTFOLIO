@@ -6,27 +6,31 @@ import logo from "../assets/splatter.png";
 const mini = await getImage({ src: logo, width: 72, format: "webp" });
 // On phones the logo moves behind the nav buttons (see header::before in global.css).
 const logoBg = await getImage({ src: logo, width: 600, format: "webp" });
+
+const links = [
+  ["index.html", "Home"],
+  ["about.html", "About"],
+  ["projects.html", "Projects"],
+];
+// Which page this is, so screen readers can say "current page" on its link.
+const current = Astro.url.pathname.split("/").pop() || "index.html";
 ---
 
 <header style={`--logo-bg: url('${logoBg.src}')`}>
-  <Image class="logo" src={logo} width={200} alt="logo" />
-  <nav>
+  <Image class="logo" src={logo} width={200} alt="asdas" />
+  <nav aria-label="Main">
     <ul class="nav_links">
-      <li>
-        <a href="index.html" data-flash>
-          Home
-        </a>
-      </li>
-      <li>
-        <a href="about.html" data-flash>
-          About
-        </a>
-      </li>
-      <li>
-        <a href="projects.html" data-flash>
-          Projects
-        </a>
-      </li>
+      {links.map(([href, label]) => (
+        <li>
+          <a
+            href={href}
+            data-flash
+            aria-current={href === current ? "page" : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
   <button type="button" class="rain-button" data-rain={mini.src} data-flash>
