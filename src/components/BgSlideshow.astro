@@ -1,0 +1,18 @@
+---
+import { getImage } from "astro:assets";
+import { photos } from "../lib/photos";
+
+// Full-screen backgrounds: resized and converted to WebP at build time.
+const backgrounds = await Promise.all(
+  photos.map((src) => getImage({ src, width: 1920, format: "webp" })),
+);
+const cycle = 30; // seconds for one full loop through all photos
+---
+
+<div class="bg-slideshow">
+  {backgrounds.map((bg, i) => (
+    <div
+      style={`background-image: url('${bg.src}'); animation-delay: ${((i * cycle) / backgrounds.length).toFixed(2)}s`}
+    />
+  ))}
+</div>

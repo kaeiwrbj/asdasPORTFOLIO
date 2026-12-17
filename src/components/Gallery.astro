@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import { photos } from "../lib/photos";
+---
+
+<div class="gallery">
+  {photos.map((src, i) => (
+    <Image
+      class="slide"
+      src={src}
+      width={1200}
+      alt={`Photo ${i + 1}`}
+      hidden={i !== 0}
+    />
+  ))}
+
+  <button class="slideshow-button prevBtn" aria-label="Previous photo">
+    ←
+  </button>
+  <button class="slideshow-button nextBtn" aria-label="Next photo">
+    →
+  </button>
+
+  <div class="thumbnails">
+    {photos.map((src, i) => (
+      <button class="thumb" aria-label={`Show photo ${i + 1}`}>
+        <Image src={src} width={160} height={120} fit="cover" alt="" />
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(
+    document.querySelectorAll<HTMLImageElement>(".slide"),
+  );
+  const thumbs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".thumb"),
+  );
+  let current = 0;
+
+  function show(index: number) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((img, i) => (img.hidden = i !== current));
+    thumbs.forEach((thumb, i) =>
+      thumb.classList.toggle("active", i === current),
+    );
+  }
+
+  document
+    .querySelector(".nextBtn")
+    ?.addEventListener("click", () => show(current + 1));
+  document
+    .querySelector(".prevBtn")
+    ?.addEventListener("click", () => show(current - 1));
+  thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
+
+  show(0);
+</script>
