@@ -18,10 +18,14 @@ import { photos } from "../lib/photos";
       ))}
     </div>
 
-    <button class="slideshow-button prevBtn" aria-label="Previous photo">
+    <button
+      class="slideshow-button prevBtn"
+      aria-label="Previous photo"
+      data-flash
+    >
       ←
     </button>
-    <button class="slideshow-button nextBtn" aria-label="Next photo">
+    <button class="slideshow-button nextBtn" aria-label="Next photo" data-flash>
       →
     </button>
   </div>
@@ -69,18 +73,6 @@ import { photos } from "../lib/photos";
     .querySelector(".prevBtn")
     ?.addEventListener("click", () => show(current - 1));
   thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
-
-  // Flash the arrows teal on every press (finger or mouse).
-  document
-    .querySelectorAll<HTMLButtonElement>(".prevBtn, .nextBtn")
-    .forEach((btn) => {
-      btn.addEventListener("pointerdown", () => {
-        btn.classList.remove("flash");
-        void btn.offsetWidth; // restart the flash on quick repeated taps
-        btn.classList.add("flash");
-      });
-      btn.addEventListener("animationend", () => btn.classList.remove("flash"));
-    });
 
   // Keep the drawn scroll bar in step with the thumbnail strip.
   const strip = document.querySelector<HTMLElement>(".thumbnails");

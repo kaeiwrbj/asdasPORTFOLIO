@@ -196,9 +196,13 @@ button:active {
   opacity: 1;
 }
 
+/* Shared look for the gallery arrows and the "touch meee" button. */
+.prevBtn,
+.nextBtn,
 .rain-button {
-  background: rgba(255, 255, 255, 0.4);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--paper);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.6); /* keeps the white text readable on light backgrounds */
   cursor: pointer;
 }
 
@@ -213,19 +217,14 @@ button:active {
   top: 50%;
   transform: translateY(-50%);
   padding: 20px 10px;
-  background: rgba(255, 255, 255, 0.45);
-  color: var(--paper);
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.6); /* keeps the white arrows readable on light photos */
-  cursor: pointer;
 }
 
-/* Quick teal flash when an arrow is pressed (class added by the gallery script). */
-.prevBtn.flash,
-.nextBtn.flash {
-  animation: arrow-flash 0.35s ease-out;
+/* Quick teal flash when a button or nav link is pressed (class added by the Header and Gallery scripts). */
+.flash {
+  animation: teal-flash 0.35s ease-out;
 }
 
-@keyframes arrow-flash {
+@keyframes teal-flash {
   from {
     background-color: var(--accent);
   }

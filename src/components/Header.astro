@@ -13,17 +13,23 @@ const logoBg = await getImage({ src: logo, width: 600, format: "webp" });
   <nav>
     <ul class="nav_links">
       <li>
-        <a href="index.html">Home</a>
+        <a href="index.html" data-flash>
+          Home
+        </a>
       </li>
       <li>
-        <a href="about.html">About</a>
+        <a href="about.html" data-flash>
+          About
+        </a>
       </li>
       <li>
-        <a href="projects.html">Projects</a>
+        <a href="projects.html" data-flash>
+          Projects
+        </a>
       </li>
     </ul>
   </nav>
-  <button type="button" class="rain-button" data-rain={mini.src}>
+  <button type="button" class="rain-button" data-rain={mini.src} data-flash>
     touch meee
   </button>
 </header>

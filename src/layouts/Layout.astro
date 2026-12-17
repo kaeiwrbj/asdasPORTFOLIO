@@ -47,5 +47,17 @@ const fullTitle =
       <slot />
     </main>
     <Footer />
+
+    <script>
+      // Anything marked data-flash flashes teal on every press (finger or mouse).
+      document.querySelectorAll<HTMLElement>("[data-flash]").forEach((el) => {
+        el.addEventListener("pointerdown", () => {
+          el.classList.remove("flash");
+          void el.offsetWidth; // restart the flash on quick repeated taps
+          el.classList.add("flash");
+        });
+        el.addEventListener("animationend", () => el.classList.remove("flash"));
+      });
+    </script>
   </body>
 </html>
