@@ -26,7 +26,7 @@ import { photos } from "../lib/photos";
   <div class="thumbnails">
     {photos.map((src, i) => (
       <button class="thumb" aria-label={`Show photo ${i + 1}`}>
-        <Image src={src} width={160} height={120} fit="cover" alt="" />
+        <Image src={src} width={140} height={140} fit="cover" alt="" />
       </button>
     ))}
   </div>
