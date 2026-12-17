@@ -21,17 +21,15 @@ const mini = await getImage({ src: logo, width: 72, format: "webp" });
       </li>
     </ul>
   </nav>
-  <a class="button" href="#" data-rain={mini.src}>
-    {" "}
-    touch meee{" "}
-  </a>
+  <button type="button" class="rain-button" data-rain={mini.src}>
+    touch meee
+  </button>
 </header>
 
 <script>
-  const button = document.querySelector<HTMLAnchorElement>("[data-rain]");
+  const button = document.querySelector<HTMLButtonElement>("[data-rain]");
 
-  button?.addEventListener("click", (event) => {
-    event.preventDefault();
+  button?.addEventListener("click", () => {
     const src = button.dataset.rain ?? "";
     // Five logos per click, released a little apart.
     for (let i = 0; i < 5; i++) {

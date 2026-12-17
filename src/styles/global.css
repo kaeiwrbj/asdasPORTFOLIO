@@ -111,8 +111,7 @@ p {
   color: var(--accent);
 }
 
-button,
-.button {
+button {
   padding: 5px 10px;
   background-color: var(--paper);
   transition: all 0.1s ease 0s; /* transition for hover effect */
@@ -121,8 +120,7 @@ button,
   /* border: none; */
 }
 
-button:hover,
-.button:hover {
+button:hover {
   background-color: var(--accent);
 }
 
@@ -166,16 +164,21 @@ button:hover,
   opacity: 1;
 }
 
+/* Shared look for the gallery arrows and the "touch meee" button. */
+.prevBtn,
+.nextBtn,
+.rain-button {
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--ink);
+  cursor: pointer;
+}
+
 .prevBtn,
 .nextBtn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.4);
-  color: var(--ink);
-  /* border: none; */
   padding: 20px 10px;
-  cursor: pointer;
 }
 
 .prevBtn {

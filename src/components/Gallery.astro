@@ -46,7 +46,8 @@ import { photos } from "../lib/photos";
     slides.forEach((img, i) => {
       img.classList.toggle("active", i === current);
       // Only the visible photo is read out by screen readers.
-      img.toggleAttribute("aria-hidden", i !== current);
+      if (i === current) img.removeAttribute("aria-hidden");
+      else img.setAttribute("aria-hidden", "true");
     });
     thumbs.forEach((thumb, i) =>
       thumb.classList.toggle("active", i === current),
