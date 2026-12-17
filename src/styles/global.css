@@ -189,10 +189,37 @@ button:hover,
   display: flex;
   gap: 10px;
   margin-top: 10px;
-  padding-bottom: 8px; /* room between the thumbnails and the scroll bar */
+  padding-bottom: 4px; /* room between the thumbnails and the scroll bar */
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgb(180, 180, 180) transparent;
+}
+
+/* Chrome, Edge, Safari: a 16px-tall grab area that only draws a thin 6px bar.
+   The transparent border is still part of the bar, so it can be grabbed. */
+.thumbnails::-webkit-scrollbar {
+  height: 16px;
+}
+
+.thumbnails::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thumbnails::-webkit-scrollbar-thumb {
+  background-color: rgb(180, 180, 180);
+  background-clip: padding-box;
+  border: 5px solid transparent;
+  border-radius: 999px;
+}
+
+.thumbnails::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(150, 150, 150);
+}
+
+/* Firefox can't enlarge the grab area, so it gets the plain thin bar. */
+@supports not selector(::-webkit-scrollbar) {
+  .thumbnails {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(180, 180, 180) transparent;
+  }
 }
 
 .thumb {
