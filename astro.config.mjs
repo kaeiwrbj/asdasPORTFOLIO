@@ -10,4 +10,5 @@ export default defineConfig({
   base: onGitHub ? "/asdasPORTFOLIO" : "/",
   // Keep the old flat URLs (about.html, projects.html) so existing links still work.
   build: { format: "file" },
+  devToolbar: { enabled: false },
 });
