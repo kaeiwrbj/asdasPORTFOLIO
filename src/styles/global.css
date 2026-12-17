@@ -196,10 +196,15 @@ button:active {
   opacity: 1;
 }
 
-/* Shared look for the gallery arrows and the "touch meee" button. */
-.prevBtn,
-.nextBtn,
 .rain-button {
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Gallery arrows (and "touch meee" on phones, see the Phones section). */
+.prevBtn,
+.nextBtn {
   background: rgba(255, 255, 255, 0.45);
   color: var(--paper);
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.6); /* keeps the white text readable on light backgrounds */
@@ -219,8 +224,10 @@ button:active {
   padding: 20px 10px;
 }
 
-/* Quick teal flash when a button or nav link is pressed (class added by the Header and Gallery scripts). */
-.flash {
+/* Quick teal flash on press (class added by the script in Layout.astro).
+   The arrows flash everywhere; "touch meee" and the nav links only on phones. */
+.prevBtn.flash,
+.nextBtn.flash {
   animation: teal-flash 0.35s ease-out;
 }
 
@@ -361,6 +368,18 @@ button:active {
 
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
+  /* "touch meee" matches the gallery arrows on phones. */
+  .rain-button {
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--paper);
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+  }
+
+  .rain-button.flash,
+  .nav_links a.flash {
+    animation: teal-flash 0.35s ease-out;
+  }
+
   /* Header: just the buttons, centered, with the logo faded behind them. */
   header {
     position: relative;
