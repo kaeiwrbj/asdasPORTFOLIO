@@ -4,15 +4,17 @@ import { photos } from "../lib/photos";
 ---
 
 <div class="gallery">
-  {photos.map((src, i) => (
-    <Image
-      class="slide"
-      src={src}
-      width={1200}
-      alt={`Photo ${i + 1}`}
-      hidden={i !== 0}
-    />
-  ))}
+  <div class="slides">
+    {photos.map((src, i) => (
+      <Image
+        class={i === 0 ? "slide active" : "slide"}
+        src={src}
+        width={1200}
+        alt={`Photo ${i + 1}`}
+        aria-hidden={i !== 0 ? "true" : undefined}
+      />
+    ))}
+  </div>
 
   <button class="slideshow-button prevBtn" aria-label="Previous photo">
     ←
@@ -41,7 +43,11 @@ import { photos } from "../lib/photos";
 
   function show(index: number) {
     current = (index + slides.length) % slides.length;
-    slides.forEach((img, i) => (img.hidden = i !== current));
+    slides.forEach((img, i) => {
+      img.classList.toggle("active", i === current);
+      // Only the visible photo is read out by screen readers.
+      img.toggleAttribute("aria-hidden", i !== current);
+    });
     thumbs.forEach((thumb, i) =>
       thumb.classList.toggle("active", i === current),
     );
