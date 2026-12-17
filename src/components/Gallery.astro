@@ -30,6 +30,11 @@ import { photos } from "../lib/photos";
       </button>
     ))}
   </div>
+
+  <!-- Touch screens (iPhone etc.) hide real scroll bars, so draw one that follows the strip. -->
+  <div class="thumb-track" aria-hidden="true">
+    <div class="thumb-track-bar"></div>
+  </div>
 </div>
 
 <script>
@@ -61,6 +66,22 @@ import { photos } from "../lib/photos";
     .querySelector(".prevBtn")
     ?.addEventListener("click", () => show(current - 1));
   thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
+
+  // Keep the drawn scroll bar in step with the thumbnail strip.
+  const strip = document.querySelector<HTMLElement>(".thumbnails");
+  const track = document.querySelector<HTMLElement>(".thumb-track");
+  const bar = document.querySelector<HTMLElement>(".thumb-track-bar");
+  function updateBar() {
+    if (!strip || !track || !bar) return;
+    const fits = strip.scrollWidth <= strip.clientWidth;
+    track.hidden = fits;
+    if (fits) return;
+    bar.style.width = `${(strip.clientWidth / strip.scrollWidth) * 100}%`;
+    bar.style.left = `${(strip.scrollLeft / strip.scrollWidth) * 100}%`;
+  }
+  strip?.addEventListener("scroll", updateBar, { passive: true });
+  window.addEventListener("resize", updateBar);
+  updateBar();
 
   // Swipe left/right on the photo to change it (phones and tablets).
   const slidesBox = document.querySelector<HTMLElement>(".slides");

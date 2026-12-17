@@ -249,7 +249,43 @@ button:active {
   }
 }
 
+/* The drawn scroll bar is only for touch screens; mouse users get the real one. */
+.thumb-track {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .thumbnails {
+    scrollbar-width: none;
+  }
+
+  .thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumb-track {
+    display: block;
+    position: relative;
+    height: 4px;
+    margin-top: 6px;
+  }
+
+  .thumb-track[hidden] {
+    display: none;
+  }
+
+  .thumb-track-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background-color: rgb(180, 180, 180);
+  }
+}
+
 .thumb {
+  -webkit-appearance: none; /* stop iPhone Safari's own button styling from reshaping the squares */
+  appearance: none;
   flex: 0 0 auto; /* keep full size and scroll instead of squeezing */
   width: 70px;
   height: 70px;
@@ -304,26 +340,35 @@ button:active {
 
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
-  /* Header: logo and "touch meee" on the first row, nav links spread across the second. */
+  /* Header: just the buttons, centered, with the logo faded behind them. */
   header {
+    position: relative;
+    isolation: isolate; /* keeps the logo layer behind the buttons but above the header gradient */
     flex-wrap: wrap;
-    row-gap: 4px;
-    padding: 10px 5%;
+    justify-content: center;
+    gap: 4px;
+    min-height: 90px;
+    padding: 12px 4%;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--logo-bg) center / auto 75% no-repeat;
+    opacity: 0.35;
+    pointer-events: none;
   }
 
   .logo {
-    width: 140px;
-    height: auto;
-  }
-
-  nav {
-    order: 3;
-    width: 100%;
+    display: none;
   }
 
   .nav_links {
     display: flex;
-    justify-content: space-around;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .nav_links li {
@@ -365,7 +410,7 @@ button:active {
 
   /* Gallery: arrows sit inside the photo instead of off the screen edges. */
   .gallery {
-    margin: 20px 5%;
+    margin: 24px 8%;
   }
 
   .prevBtn,

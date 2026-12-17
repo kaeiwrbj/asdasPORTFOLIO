@@ -4,9 +4,11 @@ import logo from "../assets/splatter.png";
 
 // A small WebP copy of the logo for the falling ones.
 const mini = await getImage({ src: logo, width: 72, format: "webp" });
+// On phones the logo moves behind the nav buttons (see header::before in global.css).
+const logoBg = await getImage({ src: logo, width: 600, format: "webp" });
 ---
 
-<header>
+<header style={`--logo-bg: url('${logoBg.src}')`}>
   <Image class="logo" src={logo} width={200} alt="logo" />
   <nav>
     <ul class="nav_links">
