@@ -18,7 +18,8 @@ const backgrounds = await Promise.all(
   const slides = Array.from(
     document.querySelectorAll<HTMLElement>(".bg-slideshow div"),
   );
-  const holdMs = 5000; // how long each photo stays before the next fades in
+  const holdMs = 5000; // time from one photo change to the next
+  const fadeMs = 1000; // must match the transition on .bg-slideshow div in global.css
 
   let bag: number[] = [];
   let last = -1;
@@ -51,8 +52,13 @@ const backgrounds = await Promise.all(
     let upcoming = nextIndex();
 
     const advance = () => {
-      load(slides[upcoming]);
-      slides.forEach((s, i) => s.classList.toggle("active", i === upcoming));
+      const next = slides[upcoming];
+      const showing = slides.find((s) => s.classList.contains("active"));
+      load(next);
+      // Fade the current photo out completely before the next one fades in,
+      // so two photos are never on screen at the same time.
+      showing?.classList.remove("active");
+      setTimeout(() => next.classList.add("active"), showing ? fadeMs : 0);
       upcoming = nextIndex();
       load(slides[upcoming]); // fetch the next one while this one is showing
     };
