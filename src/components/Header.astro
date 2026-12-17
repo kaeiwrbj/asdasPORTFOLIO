@@ -3,7 +3,7 @@ import { getImage, Image } from "astro:assets";
 import logo from "../assets/splatter.png";
 
 // A small WebP copy of the logo for the falling ones.
-const mini = await getImage({ src: logo, width: 48, format: "webp" });
+const mini = await getImage({ src: logo, width: 64, format: "webp" });
 ---
 
 <header>
@@ -29,9 +29,6 @@ const mini = await getImage({ src: logo, width: 48, format: "webp" });
 
 <script>
   const button = document.querySelector<HTMLAnchorElement>("[data-rain]");
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
 
   button?.addEventListener("click", (event) => {
     event.preventDefault();
@@ -47,14 +44,13 @@ const mini = await getImage({ src: logo, width: 48, format: "webp" });
     img.src = src;
     img.alt = "";
     img.className = "falling-logo";
-    img.style.width = `${24 + Math.random() * 24}px`;
+    img.style.width = `${29 + Math.random() * 24}px`; // 29–53px
     document.body.append(img);
 
     const startX = Math.random() * 100; // % of screen width
     const swings = 2 + Math.random() * 2; // how many times it sways on the way down
-    // Visitors who ask for reduced motion get a gentle straight fall instead.
-    const sway = reduceMotion ? 0 : 40 + Math.random() * 40; // sideways reach, px
-    const spin = reduceMotion ? 0 : 40 + Math.random() * 60; // tilt while swaying, degrees
+    const sway = 40 + Math.random() * 40; // sideways reach, px
+    const spin = 40 + Math.random() * 60; // tilt while swaying, degrees
     const steps = 48;
 
     // Leaf motion: a side-to-side sway that also tilts back and forth as it falls.
