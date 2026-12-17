@@ -173,15 +173,19 @@ button:active {
 
 /* All photos sit in the same grid cell, stacked; only the active one is visible. */
 .slides {
-  display: grid;
+  position: relative;
+  /* Fixed 3:4 box (the shape of most photos) so the arrows sit at the middle of every photo.
+     Photos with another shape fit inside it uncropped. */
+  aspect-ratio: 3 / 4;
 }
 
 .slide {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   border: 2px solid var(--frame);
   width: 100%;
-  height: auto;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
   display: block;
   background-color: #eee;
   opacity: 0;
@@ -192,13 +196,15 @@ button:active {
   opacity: 1;
 }
 
-/* Shared look for the gallery arrows and the "touch meee" button. */
-.prevBtn,
-.nextBtn,
 .rain-button {
   background: rgba(255, 255, 255, 0.4);
   color: var(--ink);
   cursor: pointer;
+}
+
+/* The photo plus its arrows; the arrows center on this box. */
+.stage {
+  position: relative;
 }
 
 .prevBtn,
@@ -207,6 +213,22 @@ button:active {
   top: 50%;
   transform: translateY(-50%);
   padding: 20px 10px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--paper);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.6); /* keeps the white arrows readable on light photos */
+  cursor: pointer;
+}
+
+/* Quick teal flash when an arrow is pressed (class added by the gallery script). */
+.prevBtn.flash,
+.nextBtn.flash {
+  animation: arrow-flash 0.35s ease-out;
+}
+
+@keyframes arrow-flash {
+  from {
+    background-color: var(--accent);
+  }
 }
 
 .prevBtn {

@@ -4,24 +4,27 @@ import { photos } from "../lib/photos";
 ---
 
 <div class="gallery">
-  <div class="slides">
-    {photos.map((src, i) => (
-      <Image
-        class={i === 0 ? "slide active" : "slide"}
-        src={src}
-        width={1200}
-        alt={`Photo ${i + 1}`}
-        aria-hidden={i !== 0 ? "true" : undefined}
-      />
-    ))}
-  </div>
+  <!-- The arrows are positioned against this box, so they center on the photo. -->
+  <div class="stage">
+    <div class="slides">
+      {photos.map((src, i) => (
+        <Image
+          class={i === 0 ? "slide active" : "slide"}
+          src={src}
+          width={1200}
+          alt={`Photo ${i + 1}`}
+          aria-hidden={i !== 0 ? "true" : undefined}
+        />
+      ))}
+    </div>
 
-  <button class="slideshow-button prevBtn" aria-label="Previous photo">
-    ←
-  </button>
-  <button class="slideshow-button nextBtn" aria-label="Next photo">
-    →
-  </button>
+    <button class="slideshow-button prevBtn" aria-label="Previous photo">
+      ←
+    </button>
+    <button class="slideshow-button nextBtn" aria-label="Next photo">
+      →
+    </button>
+  </div>
 
   <div class="thumbnails">
     {photos.map((src, i) => (
@@ -66,6 +69,18 @@ import { photos } from "../lib/photos";
     .querySelector(".prevBtn")
     ?.addEventListener("click", () => show(current - 1));
   thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
+
+  // Flash the arrows teal on every press (finger or mouse).
+  document
+    .querySelectorAll<HTMLButtonElement>(".prevBtn, .nextBtn")
+    .forEach((btn) => {
+      btn.addEventListener("pointerdown", () => {
+        btn.classList.remove("flash");
+        void btn.offsetWidth; // restart the flash on quick repeated taps
+        btn.classList.add("flash");
+      });
+      btn.addEventListener("animationend", () => btn.classList.remove("flash"));
+    });
 
   // Keep the drawn scroll bar in step with the thumbnail strip.
   const strip = document.querySelector<HTMLElement>(".thumbnails");
