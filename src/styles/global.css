@@ -13,6 +13,9 @@
 
 html {
   height: 100%;
+  /* Stop iPhone Safari from enlarging text when the phone is rotated. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 main {
@@ -21,8 +24,19 @@ main {
 
 body {
   min-height: 100%;
+  min-height: 100dvh; /* the visible screen height on phones, toolbars included */
   display: flex;
   flex-direction: column;
+  /* Keep content clear of the iPhone notch and home bar (0 on other screens). */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Remove the tap delay and grey flash on phones; :active below gives feedback instead. */
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hero {
@@ -107,10 +121,6 @@ p {
   color: inherit;
 }
 
-.nav_links li a:hover {
-  color: var(--accent);
-}
-
 button {
   padding: 5px 10px;
   background-color: var(--paper);
@@ -120,10 +130,6 @@ button {
   /* border: none; */
 }
 
-button:hover {
-  background-color: var(--accent);
-}
-
 .footer-elements {
   display: flex;
   justify-content: center;
@@ -131,7 +137,29 @@ button:hover {
   transition: all 0.1s ease 0s;
 }
 
-.footer-elements a:hover {
+/* Hover colors only on devices with a mouse, so they don't stick after a tap on phones. */
+@media (hover: hover) {
+  .nav_links li a:hover,
+  .footer-elements a:hover {
+    color: var(--accent);
+  }
+
+  button:hover {
+    background-color: var(--accent);
+  }
+
+  .thumbnails::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(150, 150, 150);
+  }
+}
+
+/* Feedback while a finger (or mouse) is pressing. */
+button:active {
+  background-color: var(--accent);
+}
+
+.nav_links li a:active,
+.footer-elements a:active {
   color: var(--accent);
 }
 
@@ -213,10 +241,6 @@ button:hover {
   border-radius: 999px;
 }
 
-.thumbnails::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(150, 150, 150);
-}
-
 /* Firefox can't enlarge the grab area, so it gets the plain thin bar. */
 @supports not selector(::-webkit-scrollbar) {
   .thumbnails {
@@ -276,4 +300,94 @@ button:hover {
   pointer-events: none;
   z-index: 10;
   will-change: transform;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  /* Header: logo and "touch meee" on the first row, nav links spread across the second. */
+  header {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding: 10px 5%;
+  }
+
+  .logo {
+    width: 140px;
+    height: auto;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav_links {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .nav_links li {
+    padding: 0;
+  }
+
+  /* 44px tall tap targets, the size Apple recommends. */
+  .nav_links a,
+  .footer-elements a,
+  .rain-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* flex drops plain spaces, e.g. between the Instagram icon and its text */
+  }
+
+  .nav_links a {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 10px 5%;
+  }
+
+  .homepage {
+    font-size: clamp(24px, 7vw, 40px);
+    padding: 10px 0;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .footer-elements {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  /* Gallery: arrows sit inside the photo instead of off the screen edges. */
+  .gallery {
+    margin: 20px 5%;
+  }
+
+  .prevBtn,
+  .nextBtn {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  .prevBtn {
+    left: 6px;
+  }
+
+  .nextBtn {
+    right: 6px;
+  }
+
+  /* Thumbnails line up neatly when the strip is swiped. */
+  .thumbnails {
+    scroll-snap-type: x proximity;
+  }
+
+  .thumb {
+    scroll-snap-align: start;
+  }
 }

@@ -62,5 +62,26 @@ import { photos } from "../lib/photos";
     ?.addEventListener("click", () => show(current - 1));
   thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
 
+  // Swipe left/right on the photo to change it (phones and tablets).
+  const slidesBox = document.querySelector<HTMLElement>(".slides");
+  let startX = 0;
+  let startY = 0;
+  slidesBox?.addEventListener(
+    "touchstart",
+    (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  slidesBox?.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    // A clear sideways swipe, not a page scroll.
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      show(dx < 0 ? current + 1 : current - 1);
+    }
+  });
+
   show(0);
 </script>
